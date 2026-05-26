@@ -268,3 +268,142 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
         this.reset();
     }, 3000);
 });
+
+// Image Preview Modal Logic
+const modal = document.getElementById('image-modal');
+const modalImg = document.getElementById('modal-img');
+const modalCaption = document.getElementById('modal-caption');
+const closeBtn = document.querySelector('.modal-close');
+const certContainers = document.querySelectorAll('.cert-img-container');
+
+if(modal && modalImg && closeBtn) {
+    certContainers.forEach(container => {
+        container.addEventListener('click', function() {
+            const img = this.querySelector('img');
+            if(img) {
+                modal.style.display = 'block';
+                // Slight delay for CSS transition
+                setTimeout(() => {
+                    modal.classList.add('show');
+                }, 10);
+                modalImg.src = img.src;
+                modalCaption.innerText = img.alt;
+            }
+        });
+    });
+
+    function closeModal() {
+        modal.classList.remove('show');
+        setTimeout(() => {
+            modal.style.display = 'none';
+            modalImg.src = '';
+        }, 300); // matches CSS transition duration
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+
+    // Close on outside click
+    window.addEventListener('click', function(event) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+}
+
+// ==========================================================================
+// Intro Landing Page Logic
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const termContainer = document.getElementById('terminal-container');
+    const enterBtn = document.getElementById('enter-btn');
+    const scrollInd = document.getElementById('intro-scroll');
+    const lines = [
+        "Initializing Mohanraj's Portfolio",
+        "Loading Projects",
+        "Connecting Innovations",
+        "Welcome Recruiter"
+    ];
+    let currentLine = 0;
+    
+    // Create cursor if container exists
+    if(!termContainer) return;
+
+    const cursor = document.createElement('span');
+    cursor.className = 'term-cursor';
+    cursor.textContent = '_';
+
+    function typeLine(text, callback) {
+        const lineElem = document.createElement('span');
+        lineElem.className = 'term-line';
+        termContainer.insertBefore(lineElem, cursor);
+        
+        let i = 0;
+        const interval = setInterval(() => {
+            lineElem.textContent += text.charAt(i);
+            i++;
+            if (i >= text.length) {
+                clearInterval(interval);
+                setTimeout(callback, 500); // Wait before next line
+            }
+        }, 50); // Typing speed
+    }
+
+    function startTerminal() {
+        termContainer.appendChild(cursor);
+        function nextLine() {
+            if (currentLine < lines.length) {
+                typeLine(lines[currentLine], nextLine);
+                currentLine++;
+            } else {
+                // Finished typing
+                setTimeout(() => {
+                    if(enterBtn) enterBtn.classList.remove('hidden');
+                    if(scrollInd) scrollInd.classList.remove('hidden');
+                }, 500);
+            }
+        }
+        // Start delay
+        setTimeout(nextLine, 1000);
+    }
+
+    startTerminal();
+
+    // Transition Logic
+    if(enterBtn) {
+        enterBtn.addEventListener('click', () => {
+            const overlay = document.getElementById('transition-overlay');
+            const introSection = document.getElementById('intro-landing');
+            const mainNav = document.getElementById('main-nav');
+            
+            // Trigger pulse
+            if(overlay) overlay.classList.add('expand');
+            
+            setTimeout(() => {
+                // Unlock scroll
+                document.body.classList.remove('no-scroll');
+                
+                // Hide intro permanently
+                if(introSection) introSection.style.display = 'none';
+                
+                // Fade in nav
+                if(mainNav) {
+                    mainNav.style.opacity = '1';
+                    mainNav.style.pointerEvents = 'auto';
+                }
+                
+                // Fade out overlay
+                if(overlay) {
+                    overlay.style.opacity = '0';
+                    setTimeout(() => overlay.remove(), 800);
+                }
+                
+                // Re-trigger particle resize to ensure canvas covers new body height
+                window.dispatchEvent(new Event('resize'));
+                
+                // Scroll to top of portfolio (Hero Section)
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+            }, 1000); // wait for expand animation to cover screen
+        });
+    }
+});

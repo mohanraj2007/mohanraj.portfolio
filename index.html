@@ -14,12 +14,58 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="no-scroll">
+    <!-- Intro Landing Section -->
+    <section id="intro-landing" class="intro-landing">
+        <div class="intro-content">
+            <!-- Top Section -->
+            <div class="intro-top">
+                <div class="intro-title">
+                    <p class="greeting">Hello I'm</p>
+                    <h1 class="glow-name">MOHANRAJ V</h1>
+                </div>
+                <div class="intro-profile">
+                    <div class="hud-ring">
+                        <img src="Mohanraj V ECE-II year.jpg.jpeg" alt="Mohanraj V" class="intro-img">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Section: Terminal -->
+            <div class="intro-center">
+                <div class="terminal-box glass glow-border">
+                    <div class="terminal-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="term-title">system_boot.exe</span>
+                    </div>
+                    <div class="terminal-body" id="terminal-container">
+                        <!-- JS will insert typing text here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Section -->
+            <div class="intro-bottom">
+                <button id="enter-btn" class="cyber-btn hidden">
+                    ENTER PORTFOLIO <i class="fas fa-chevron-right animated-arrow"></i>
+                </button>
+                <div class="scroll-indicator hidden" id="intro-scroll">
+                    <i class="fas fa-angle-double-down"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transition Overlay -->
+    <div class="cyber-pulse-overlay" id="transition-overlay"></div>
+
     <!-- Canvas for background particles -->
     <canvas id="particle-canvas"></canvas>
 
     <!-- Navigation -->
-    <nav class="navbar glass">
+    <nav class="navbar glass" id="main-nav" style="opacity: 0; pointer-events: none; transition: opacity 1s ease;">
         <div class="logo">Mohanraj<span class="highlight">.V</span></div>
         <ul class="nav-links">
             <li><a href="#hero" class="active">Home</a></li>
@@ -203,25 +249,59 @@
             <h2 class="section-title reveal"><span class="highlight">Hackathons</span> Participated</h2>
             
             <div class="hackathon-grid reveal">
+                <!-- Hackathon 1 -->
                 <div class="hackathon-card glass glow-border">
-                    <i class="fas fa-microchip highlight icon-large"></i>
-                    <h3>Erode Sengunthar College</h3>
+                    <div class="cert-img-container">
+                        <img src="hackathon/Trixathon.jpg.jpeg" alt="Trixathon'25" class="cert-img">
+
+                    </div>
+                    <h3>Trixathon'25</h3>
+                    <p>Erode Sengunthar College</p>
                 </div>
+                <!-- Hackathon 2 -->
                 <div class="hackathon-card glass glow-border delay-1">
-                    <i class="fas fa-network-wired highlight icon-large"></i>
-                    <h3>Kongu Engineering College</h3>
+                    <div class="cert-img-container">
+                        <img src="hackathon/Prathiyogitha.jpg.jpeg" alt="Prathiyogitha Vol 2" class="cert-img">
+
+                    </div>
+                    <h3>Prathiyogitha Vol 2</h3>
+                    <p>Kongu Engineering College</p>
                 </div>
+                <!-- Hackathon 3 -->
                 <div class="hackathon-card glass glow-border delay-2">
-                    <i class="fas fa-brain highlight icon-large"></i>
-                    <h3>KPR Institute of Technology</h3>
+                    <div class="cert-img-container">
+                        <img src="hackathon/IoT Hackfest.jpg.jpeg" alt="IoT Hackfest" class="cert-img">
+
+                    </div>
+                    <h3>IoT Hackfest</h3>
+                    <p>Sri Eshwar Engineering College</p>
                 </div>
+                <!-- Hackathon 4 -->
+                <div class="hackathon-card glass glow-border">
+                    <div class="cert-img-container">
+                        <img src="hackathon/ImpactX 3.0.jpg.jpeg" alt="ImpactX 3.0" class="cert-img">
+
+                    </div>
+                    <h3>ImpactX 3.0</h3>
+                    <p>St. Joseph Institute of Technology</p>
+                </div>
+                <!-- Hackathon 5 -->
                 <div class="hackathon-card glass glow-border delay-1">
-                    <i class="fas fa-code-branch highlight icon-large"></i>
-                    <h3>Eshwar Engineering College</h3>
+                    <div class="cert-img-container">
+                        <img src="hackathon/International level Hackathon.jpg.jpeg" alt="International Level Hackathon" class="cert-img">
+
+                    </div>
+                    <h3>International Level Hackathon</h3>
+                    <p>KPR Institute of Engineering and Technology</p>
                 </div>
+                <!-- Hackathon 6 -->
                 <div class="hackathon-card glass glow-border delay-2">
-                    <i class="fas fa-satellite-dish highlight icon-large"></i>
-                    <h3>St. Joseph Engineering College</h3>
+                    <div class="cert-img-container">
+                        <img src="hackathon/Ti Forge of Titanium.jpg.jpeg" alt="TiForge of Titanium" class="cert-img">
+
+                    </div>
+                    <h3>TiForge of Titanium</h3>
+                    <p>Rajalakshmi Engineering College</p>
                 </div>
             </div>
         </section>
@@ -259,29 +339,77 @@
             <h2 class="section-title reveal"><span class="highlight">Certifications</span></h2>
             
             <div class="cert-grid reveal">
-                <div class="cert-card glass glow-border">
-                    <div class="cert-icon"><i class="fab fa-python"></i></div>
-                    <h3>Python Programming</h3>
+                <!-- Cert 1 -->
+                <div class="cert-image-card glass glow-border">
+                    <div class="cert-img-container">
+                        <img src="Certificates/C Program for Embedded.jpg.jpeg" alt="C Program for Embedded" class="cert-img">
+
+                    </div>
+                    <h3>C Program for Embedded</h3>
                 </div>
-                <div class="cert-card glass glow-border delay-1">
-                    <div class="cert-icon"><i class="fab fa-cuttlefish"></i></div>
-                    <h3>C Programming</h3>
+                <!-- Cert 2 -->
+                <div class="cert-image-card glass glow-border delay-1">
+                    <div class="cert-img-container">
+                        <img src="Certificates/Data Processing and Visualization.jpg.jpeg" alt="Data Processing and Visualization" class="cert-img">
+
+                    </div>
+                    <h3>Data Processing and Visualization</h3>
                 </div>
-                <div class="cert-card glass glow-border delay-2">
-                    <div class="cert-icon"><i class="fas fa-terminal"></i></div>
-                    <h3>Embedded C Programming</h3>
+                <!-- Cert 3 -->
+                <div class="cert-image-card glass glow-border delay-2">
+                    <div class="cert-img-container">
+                        <img src="Certificates/Deep Learning.jpg.jpeg" alt="Deep Learning" class="cert-img">
+
+                    </div>
+                    <h3>Deep Learning</h3>
                 </div>
-                <div class="cert-card glass glow-border">
-                    <div class="cert-icon"><i class="fas fa-lightbulb"></i></div>
-                    <h3>Design Thinking (NPTEL)</h3>
+                <!-- Cert 4 -->
+                <div class="cert-image-card glass glow-border">
+                    <div class="cert-img-container">
+                        <img src="Certificates/Design Thinking.jpg.jpeg" alt="Design Thinking" class="cert-img">
+
+                    </div>
+                    <h3>Design Thinking</h3>
                 </div>
-                <div class="cert-card glass glow-border delay-1">
-                    <div class="cert-icon"><i class="fas fa-chart-pie"></i></div>
-                    <h3>Data Visualization</h3>
-                </div>
-                <div class="cert-card glass glow-border delay-2">
-                    <div class="cert-icon"><i class="fas fa-digital-tachograph"></i></div>
+                <!-- Cert 5 -->
+                <div class="cert-image-card glass glow-border delay-1">
+                    <div class="cert-img-container">
+                        <img src="Certificates/Digital 101.jpg.jpeg" alt="Digital 101" class="cert-img">
+
+                    </div>
                     <h3>Digital 101</h3>
+                </div>
+                <!-- Cert 6 -->
+                <div class="cert-image-card glass glow-border delay-2">
+                    <div class="cert-img-container">
+                        <img src="Certificates/Image Processsing.jpg.jpeg" alt="Image Processing" class="cert-img">
+
+                    </div>
+                    <h3>Image Processing</h3>
+                </div>
+                <!-- Cert 7 -->
+                <div class="cert-image-card glass glow-border">
+                    <div class="cert-img-container">
+                        <img src="Certificates/MOHANRAJ_V_ACQUIRING DATA.jpg" alt="Acquiring Data" class="cert-img">
+
+                    </div>
+                    <h3>Acquiring Data</h3>
+                </div>
+                <!-- Cert 8 -->
+                <div class="cert-image-card glass glow-border delay-1">
+                    <div class="cert-img-container">
+                        <img src="Certificates/Python Data Structure and Algorithm.jpg.jpeg" alt="Python Data Structure and Algorithm" class="cert-img">
+
+                    </div>
+                    <h3>Python Data Structure and Algorithm</h3>
+                </div>
+                <!-- Cert 9 -->
+                <div class="cert-image-card glass glow-border delay-2">
+                    <div class="cert-img-container">
+                        <img src="Certificates/Pyhton Programming.jpg.jpeg" alt="Python Programming" class="cert-img">
+
+                    </div>
+                    <h3>Python Programming</h3>
                 </div>
             </div>
         </section>
@@ -301,6 +429,10 @@
                     </div>
                     <div class="intern-body">
                         <p>Completed internship training in the field of Embedded Systems with practical exposure to embedded technologies, hardware interfacing, and real-world engineering applications.</p>
+                        
+                        <div class="cert-img-container intern-cert-wrapper">
+                            <img src="Internship.jpg.jpeg" alt="Approtech Solution Ltd Internship Certificate" class="cert-img">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -441,5 +573,12 @@
 
     <!-- Custom JS -->
     <script src="js/main.js"></script>
+
+    <!-- Global Image Preview Modal -->
+    <div id="image-modal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modal-img">
+        <div id="modal-caption"></div>
+    </div>
 </body>
 </html>
