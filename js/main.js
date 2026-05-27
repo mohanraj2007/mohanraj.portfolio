@@ -371,39 +371,124 @@ document.addEventListener('DOMContentLoaded', () => {
     // Transition Logic
     if(enterBtn) {
         enterBtn.addEventListener('click', () => {
-            const overlay = document.getElementById('transition-overlay');
             const introSection = document.getElementById('intro-landing');
-            const mainNav = document.getElementById('main-nav');
-            
-            // Trigger pulse
-            if(overlay) overlay.classList.add('expand');
-            
+            const mainNav    = document.getElementById('main-nav');
+            const portfolio  = document.getElementById('portfolio-main');
+            const footer     = document.querySelector('footer');
+
+            // Prevent double-click
+            enterBtn.style.pointerEvents = 'none';
+            enterBtn.classList.add('btn-glow-blue');
+
+            // ------------------------------------------
+            // After short glow pause, start everything
+            // ------------------------------------------
             setTimeout(() => {
-                // Unlock scroll
+
+                // 1. Hide intro, reveal portfolio underneath (starts fading in)
+                if (introSection) introSection.style.display = 'none';
                 document.body.classList.remove('no-scroll');
-                
-                // Hide intro permanently
-                if(introSection) introSection.style.display = 'none';
-                
-                // Fade in nav
-                if(mainNav) {
-                    mainNav.style.opacity = '1';
-                    mainNav.style.pointerEvents = 'auto';
+                window.scrollTo({ top: 0, behavior: 'auto' });
+
+                // Fade portfolio content in over 2.2s
+                if (portfolio) portfolio.style.opacity = '1';
+                if (footer) {
+                    footer.style.opacity = '0';
+                    footer.style.transition = 'opacity 2.2s ease';
+                    setTimeout(() => { footer.style.opacity = '1'; }, 200);
                 }
-                
-                // Fade out overlay
-                if(overlay) {
-                    overlay.style.opacity = '0';
-                    setTimeout(() => overlay.remove(), 800);
+
+                // Fade in nav slightly later
+                setTimeout(() => {
+                    if (mainNav) {
+                        mainNav.style.opacity = '1';
+                        mainNav.style.pointerEvents = 'auto';
+                    }
+                }, 400);
+
+                // 2. Particle canvas on top
+                const pCanvas = document.createElement('canvas');
+                pCanvas.style.cssText = 'position:fixed;top:0;left:0;pointer-events:none;z-index:9000;';
+                pCanvas.width  = window.innerWidth;
+                pCanvas.height = window.innerHeight;
+                document.body.appendChild(pCanvas);
+
+                const ctx = pCanvas.getContext('2d');
+                const W = pCanvas.width;
+                const H = pCanvas.height;
+
+                // Origin: button center (use viewport center as fallback since intro is now hidden)
+                const ox = W / 2;
+                const oy = H / 2;
+
+                // Max distance to farthest corner
+                const maxDist = Math.sqrt(
+                    Math.max(ox, W - ox) ** 2 + Math.max(oy, H - oy) ** 2
+                );
+
+                // Blue/cyan only
+                const blues = ['#00f3ff', '#00bfff', '#00d4ff', '#00a8e8', '#1de9ff', '#00e5ff'];
+
+                // 150 evenly distributed dots
+                const count = 150;
+                const dots  = [];
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 / count) * i;
+                    // Slight speed variation so spread looks organic, not mechanical
+                    const speedFactor = (Math.random() * 0.3 + 0.85);
+                    // Target: reach max edge in ~90 frames (1.5s @ 60fps)
+                    const speed = speedFactor * (maxDist / 90);
+                    dots.push({
+                        x: ox, y: oy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        r: Math.random() * 2 + 1.2,         // small: 1.2–3.2px
+                        color: blues[Math.floor(Math.random() * blues.length)],
+                        alpha: 0.85
+                    });
                 }
-                
-                // Re-trigger particle resize to ensure canvas covers new body height
-                window.dispatchEvent(new Event('resize'));
-                
-                // Scroll to top of portfolio (Hero Section)
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                
-            }, 1000); // wait for expand animation to cover screen
+
+                // Phase tracking
+                let phase = 'spread';
+                let spreadFrame = 0;
+                const SPREAD_FRAMES = 90;  // ~1.5s spread
+                let fadeAlpha = 0.85;
+
+                function draw() {
+                    ctx.clearRect(0, 0, W, H);
+
+                    if (phase === 'spread') {
+                        spreadFrame++;
+                        dots.forEach(d => { d.x += d.vx; d.y += d.vy; });
+                        if (spreadFrame >= SPREAD_FRAMES) phase = 'fade';
+                    } else {
+                        // Gentle fade together
+                        fadeAlpha -= 0.025;   // ~34 frames to fade = ~0.57s
+                        if (fadeAlpha <= 0) {
+                            pCanvas.remove();
+                            return;           // done — portfolio already visible
+                        }
+                    }
+
+                    // Draw each dot
+                    dots.forEach(d => {
+                        ctx.save();
+                        ctx.globalAlpha = (phase === 'fade') ? fadeAlpha : d.alpha;
+                        ctx.beginPath();
+                        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                        ctx.fillStyle = d.color;
+                        ctx.shadowBlur  = 8;
+                        ctx.shadowColor = d.color;
+                        ctx.fill();
+                        ctx.restore();
+                    });
+
+                    requestAnimationFrame(draw);
+                }
+
+                draw();
+
+            }, 200); // 200ms glow delay before starting
         });
     }
 });

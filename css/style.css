@@ -1467,24 +1467,15 @@ ul {
     60% { transform: translateY(-5px); }
 }
 
-/* Cyber Pulse Overlay Transition */
-.cyber-pulse-overlay {
-    position: fixed;
-    top: 50%; left: 50%;
-    width: 0; height: 0;
-    background: radial-gradient(circle, var(--primary-neon) 0%, var(--secondary-neon) 100%);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 9999;
-    opacity: 0;
-    pointer-events: none;
-    transition: width 1s ease-in, height 1s ease-in, opacity 0.5s ease-out;
+/* Intro Transition Button Effect */
+.btn-glow-blue {
+    animation: bluePulse 0.4s infinite alternate !important;
+    box-shadow: 0 0 30px var(--primary-neon) !important;
 }
 
-.cyber-pulse-overlay.expand {
-    width: 300vw;
-    height: 300vw;
-    opacity: 1;
+@keyframes bluePulse {
+    0% { box-shadow: 0 0 15px var(--primary-neon); }
+    100% { box-shadow: 0 0 40px var(--primary-neon), inset 0 0 10px var(--primary-neon); }
 }
 
 @media screen and (max-width: 768px) {
